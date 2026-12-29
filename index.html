@@ -557,13 +557,13 @@
               Durasi Pertemuan, menyesuaikan waktu adik dan kak nia
             </p>
 
-            <div class="w-full sm:w-auto sm:min-w-[290px]">
+            <div class="w-full sm:w-auto sm:min-w-[320px]">
               <label for="childCount" class="block text-xs font-black text-slate-900 mb-1">
                 Jumlah Anak Belajar di 1 Tempat
               </label>
               <select id="childCount" onchange="calculatePrice()" class="w-full text-xs font-black p-2.5 rounded-xl border-2 border-black bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                <option value="1" selected>1 Anak (Privat Standar: TK 20rb • SD 30rb)</option>
-                <option value="2">2 Anak 1 Tempat (TK 30rb • SD 50rb)</option>
+                <option id="childOption1" value="1" selected>1 Anak (SD/MI: Rp 30rb/sesi)</option>
+                <option id="childOption2" value="2">2 Anak (SD/MI: Rp 50rb/sesi)</option>
               </select>
             </div>
           </div>
@@ -659,10 +659,15 @@
             </div>
           </div>
 
-          <!-- Kalkulator Ringkasan Otomatis (Gaya Sesuai Screenshot + Rincian & Ongkir) -->
+          <!-- Kalkulator Ringkasan Otomatis -->
           <div class="bg-amber-100/90 p-4 sm:p-5 rounded-3xl border-2 border-amber-300 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] space-y-3">
-            <div class="flex items-center justify-between gap-3 border-b border-amber-300/80 pb-2.5">
-              <span class="text-xs sm:text-sm font-black text-slate-900">Estimasi Mingguan:</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/80 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-black text-slate-900">Estimasi Mingguan:</span>
+                <span id="schoolTierBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded-lg border-2 border-black bg-sky-200 text-slate-900">
+                  Tarif SD/MI
+                </span>
+              </div>
               <span id="weeklyPrice" class="text-sm sm:text-base font-black text-slate-900">Rp 60.000 / minggu</span>
             </div>
 
@@ -692,11 +697,11 @@
             <!-- Simulasi Ongkir Area Luar Ungaran -->
             <div class="pt-2.5 border-t border-amber-300/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
               <label for="transportWeekly" class="font-bold text-slate-800">
-                Ongkir Luar Ungaran (Rp / minggu, 0 jika Ungaran):
+                Ongkir Luar Ungaran (Rp 0/ minggu, jika Ungaran):
               </label>
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="setTransportPreset(0)" class="px-2.5 py-1 rounded-lg border-2 border-black bg-white font-black text-[11px]">Ungaran (0)</button>
-                <button type="button" onclick="setTransportPreset(10000)" class="px-2.5 py-1 rounded-lg border-2 border-black bg-amber-200 font-black text-[11px]">+12rb/mgg</button>
+                <button type="button" onclick="setTransportPreset(0)" class="px-2.5 py-1 rounded-lg border-2 border-black bg-white font-black text-[11px]">Ungaran (Rp 0)</button>
+                <button type="button" onclick="setTransportPreset(12000)" class="px-2.5 py-1 rounded-lg border-2 border-black bg-amber-200 font-black text-[11px]">+12rb/mgg</button>
                 <input
                   type="number"
                   id="transportWeekly"
@@ -729,7 +734,7 @@
       <p class="font-black text-amber-400 text-sm sm:text-base">Les Bimbel Kak Nia — Teman Belajar TK & SD/MI Ke Rumah 🎈</p>
       <p class="font-medium text-slate-300">Melayani Kunjungan Area Kecamatan Ungaran Barat & Ungaran Timur, Kab. Semarang & Sekitarnya.</p>
       <p class="text-slate-400 font-bold">
-        Bisa tanyakan langsung melalui WhatsApp Kak Nia: <a href="https://wa.me/6289616303842" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-extrabold hover:underline">089616303842</a>
+        Bisa tanyakan langsung melalui WhatsApp Kak Nia: <a href="https://wa.me/6289616303842?text=Hallo%20Kak%20Nia%2C%20saya%20ingin%20bertanya-tanya%2C%20tentang%20pendaftaran%20Les%20Bimbel%20Kak%20Nia%20%F0%9F%99%8F%F0%9F%8F%BB" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-extrabold hover:underline">089616303842</a>
       </p>
       <p class="pt-2 text-slate-500 font-semibold">&copy; Les Bimbel Kak Nia. All Rights Reserved.</p>
     </div>
@@ -888,6 +893,26 @@
       }
     }
 
+    function syncChildCountLabels(schoolType) {
+      const isTK = schoolType === 'TK';
+      const labelTier = isTK ? 'TK' : 'SD/MI';
+      const rate1 = isTK ? 'Rp 20rb' : 'Rp 30rb';
+      const rate2 = isTK ? 'Rp 30rb' : 'Rp 50rb';
+
+      const opt1 = document.getElementById('childOption1');
+      const opt2 = document.getElementById('childOption2');
+      const badge = document.getElementById('schoolTierBadge');
+
+      if (opt1) opt1.textContent = `1 Anak (${labelTier}: ${rate1}/sesi)`;
+      if (opt2) opt2.textContent = `2 Anak (${labelTier}: ${rate2}/sesi)`;
+      if (badge) {
+        badge.textContent = `Tarif ${labelTier}`;
+        badge.className = isTK
+          ? 'text-[11px] font-black px-2.5 py-0.5 rounded-lg border-2 border-black bg-pink-200 text-slate-900'
+          : 'text-[11px] font-black px-2.5 py-0.5 rounded-lg border-2 border-black bg-sky-200 text-slate-900';
+      }
+    }
+
     function getPricingData() {
       const freq = Math.max(1, parseInt(document.getElementById('meetingFreq').value, 10) || 2);
       const childSelect = document.getElementById('childCount');
@@ -910,7 +935,7 @@
       const perChildMonthly = Math.round(grandTotalMonthly / childCount);
 
       return {
-        freq, childCount, schoolType, perSession, weekly,
+        freq, childCount, schoolType, isTK, perSession, weekly,
         normalMonthly, roundedMonthly, savingsMonthly,
         transportWeekly, transportMonthly, grandTotalMonthly, perChildMonthly
       };
@@ -918,6 +943,8 @@
 
     function calculatePrice() {
       const p = getPricingData();
+      syncChildCountLabels(p.schoolType);
+
       const weeklyEl = document.getElementById('weeklyPrice');
       const normalEl = document.getElementById('monthlyNormal');
       const discEl = document.getElementById('monthlyDiscounted');
@@ -935,7 +962,7 @@
         discEl.innerText = formatRp(p.roundedMonthly);
       }
       if (formulaEl) {
-        formulaEl.innerText = `${formatRp(p.perSession)}/sesi × ${p.freq}x/minggu × 4 minggu • Hemat ${formatRp(p.savingsMonthly)}/bln`;
+        formulaEl.innerText = `${formatRp(p.perSession)}/sesi (${p.isTK ? 'TK' : 'SD/MI'}) × ${p.freq}x/minggu × 4 minggu • Hemat ${formatRp(p.savingsMonthly)}/bln`;
       }
       if (totalEl) {
         totalEl.innerText = `Total: ${formatRp(p.grandTotalMonthly)}`;
@@ -961,36 +988,44 @@
       const mapsLink = document.getElementById('mapsLink').value.trim();
       const p = getPricingData();
 
-      const childInfo = `${childName} (${childClass} • ${schoolType})`;
-      const subjects = Array.from(document.querySelectorAll('input[name="subject"]:checked')).map((cb) => cb.value);
-      const subjectsText = subjects.length > 0 ? subjects.join(', ') : 'Belum dipilih';
+      const isTK = (schoolType || '').toUpperCase() === 'TK';
+      const classText = isTK ? '- (TK)' : childClass;
 
+      const subjects = Array.from(document.querySelectorAll('input[name="subject"]:checked')).map((cb) => cb.value);
+      const subjectsText = subjects.length > 0
+        ? (subjects.length === 1 ? subjects[0] : `\n${subjects.join(',\n')}`)
+        : 'Belum dipilih';
+
+      const tierLabel = p.isTK ? 'TK' : 'SD/MI';
       const jenisPeserta = p.childCount === 1
         ? `1 Anak (Privat Standar - ${formatRp(p.perSession)}/sesi)`
-        : `${p.childCount} Anak di 1 Tempat (${formatRp(p.perSession)}/sesi)`;
+        : `${p.childCount} Anak di 1 Tempat (${tierLabel} - ${formatRp(p.perSession)}/sesi)`;
 
-      let message = `Halo Kak Nia, saya ingin mendaftar Les Privat Bimbel Kak Nia:\n\n` +
-        `• *Nama Ayah/Bunda:* ${parentName}\n` +
-        `• *Nama, Kelas & Tingkat:* ${childInfo}\n` +
-        `• *Durasi Pertemuan:* Menyesuaikan waktu adik dan kak nia\n` +
-        `• *Paket Pilihan:* ${jenisPeserta}\n` +
-        `• *Lokasi/Alamat:* ${addressInfo}\n`;
+      let message = `Halo Kak Nia 👋🏻\n` +
+        `Saya ingin mendaftar Les Privat Bimbel Kak Nia:\n\n` +
+        `Nama Ayah/Bunda : ${parentName}\n` +
+        `Nama Adik       : ${childName}\n` +
+        `Kelas           : ${classText}\n` +
+        `Tingkat Sekolah : ${schoolType}\n` +
+        `Alamat          : ${addressInfo}\n`;
 
       if (mapsLink) {
-        message += `• *Link Google Maps:* ${mapsLink}\n`;
+        message += `Lokasi Rumah    : ${mapsLink}\n`;
       }
 
-      message += `• *Pelajaran Difokuskan:* ${subjectsText}\n` +
-        `• *Frekuensi Pertemuan:* ${p.freq}x per minggu (${p.freq * 4}x/bulan)\n` +
-        `• *Estimasi Biaya Mingguan:* ${formatRp(p.weekly)} / minggu\n` +
-        `• *Paket Hemat Bulanan (Bulat):* ${formatRp(p.roundedMonthly)} / bulan\n`;
+      message += `Pelajaran Difokuskan : ${subjectsText}\n` +
+        `Paket Pilihan   : ${jenisPeserta}\n` +
+        `Durasi Pertemuan : Menyesuaikan waktu adik dan kak nia\n` +
+        `Frekuensi Pertemuan : ${p.freq}x per minggu (${p.freq * 4}x/bulan)\n` +
+        `Estimasi Biaya Mingguan : ${formatRp(p.weekly)} / minggu\n` +
+        `Paket Hemat Bulanan (Bulat) : ${formatRp(p.roundedMonthly)} / bulan\n`;
 
       if (p.transportMonthly > 0) {
-        message += `• *Estimasi Ongkir Luar Ungaran:* ${formatRp(p.transportMonthly)} / bulan (${formatRp(p.transportWeekly)}/minggu)\n` +
-          `• *Total Estimasi Bulanan:* ${formatRp(p.grandTotalMonthly)} / bulan\n`;
+        message += `Estimasi Ongkir Luar Ungaran : ${formatRp(p.transportMonthly)} / bulan (${formatRp(p.transportWeekly)}/minggu)\n` +
+          `Total Estimasi Bulanan : ${formatRp(p.grandTotalMonthly)} / bulan\n`;
       }
 
-      message += `\nMohon informasi jadwal hari & jam kunjungan yang tersedia. Terima kasih Kak Nia!`;
+      message += `\nMohon informasi jadwal hari & jam kunjungan yang tersedia.\nTerima kasih Kak Nia 🙏🏻😊`;
 
       const encodedMessage = encodeURIComponent(message);
       const waNumber = '6289616303842';
@@ -1007,3 +1042,10 @@
   </script>
 </body>
 </html>
+
+<FollowUp>
+<ElicitationsGroup message="Langkah lanjutan untuk format pesan WA:">
+  <Elicitation label="Tambahkan tombol salin teks pesan sebelum kirim" query="Tambahkan tombol Salin Format Pesan di dekat tombol kirim WA pada index_5.html agar orang tua bisa menyalin ringkasan pendaftaran."/>
+  <Elicitation label="Tampilkan pratinjau pesan WA di form" query="Tambahkan kotak pratinjau teks pesan WhatsApp yang terupdate otomatis di bawah kalkulator pada index_5.html."/>
+</ElicitationsGroup>
+</FollowUp>
