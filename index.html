@@ -1000,45 +1000,59 @@
       const classText = isTK ? '- (TK)' : childClass;
 
       const subjects = Array.from(document.querySelectorAll('input[name="subject"]:checked')).map((cb) => cb.value);
-      const subjectsText = subjects.length > 0
-        ? (subjects.length === 1 ? subjects[0] : `\n${subjects.join(',\n')}`)
-        : 'Belum dipilih';
+      const subjectsLines = subjects.length > 0
+        ? subjects.map((s) => `  • ${s}`).join('\n')
+        : '  • Belum dipilih';
 
       const tierLabel = p.isTK ? 'TK' : 'SD/MI';
       const jenisPeserta = p.childCount === 1
         ? `1 Anak (Privat Standar - ${formatRp(p.perSession)}/sesi)`
         : `${p.childCount} Anak di 1 Tempat (${tierLabel} - ${formatRp(p.perSession)}/sesi)`;
 
-      let message = `Halo Kak Nia 👋🏻\n` +
-        `Saya ingin mendaftar Les Privat Bimbel Kak Nia:\n\n` +
-        `Nama Ayah/Bunda : ${parentName}\n` +
-        `Nama Adik       : ${childName}\n` +
-        `Kelas           : ${classText}\n` +
-        `Tingkat Sekolah : ${schoolType}\n` +
-        `Alamat          : ${addressInfo}\n`;
-
-      if (mapsLink) {
-        message += `Lokasi Rumah    : ${mapsLink}\n`;
-      }
-
-      message += `Pelajaran Difokuskan : ${subjectsText}\n` +
-        `Paket Pilihan   : ${jenisPeserta}\n` +
-        `Durasi Pertemuan : Menyesuaikan waktu adik dan kak nia\n` +
-        `Frekuensi Pertemuan : ${p.freq}x per minggu (${p.freq * 4}x/bulan)\n` +
-        `Estimasi Biaya Mingguan : ${formatRp(p.weekly)} / minggu\n` +
-        `Paket Hemat Bulanan (Bulat) : ${formatRp(p.roundedMonthly)} / bulan\n`;
+      const rows = [
+        ['Nama Ayah/Bunda', parentName],
+        ['Nama Adik', childName],
+        ['Kelas', classText],
+        ['Tingkat Sekolah', schoolType],
+        ['Alamat', addressInfo],
+        ['Paket Pilihan', jenisPeserta],
+        ['Durasi', 'Menyesuaikan waktu adik & Kak Nia'],
+        ['Frekuensi', `${p.freq}x/minggu (${p.freq * 4}x/bulan)`],
+        ['Biaya Mingguan', `${formatRp(p.weekly)} / minggu`],
+        ['Paket Bulanan', `${formatRp(p.roundedMonthly)} / bulan (bulat)`]
+      ];
 
       if (p.transportMonthly > 0) {
-        message += `Estimasi Ongkir Luar Ungaran : ${formatRp(p.transportMonthly)} / bulan (${formatRp(p.transportWeekly)}/minggu)\n` +
-          `Total Estimasi Bulanan : ${formatRp(p.grandTotalMonthly)} / bulan\n`;
+        rows.push(['Ongkir Luar', `${formatRp(p.transportMonthly)}/bln (${formatRp(p.transportWeekly)}/mgg)`]);
+        rows.push(['Total Bulanan', `${formatRp(p.grandTotalMonthly)} / bulan`]);
       }
 
-      message += `\nMohon informasi jadwal hari & jam kunjungan yang tersedia.\nTerima kasih Kak Nia 🙏🏻😊`;
+      const labelWidth = Math.max(...rows.map(([label]) => label.length));
+      const alignedTable = rows
+        .map(([label, value]) => `${label.padEnd(labelWidth, ' ')} : ${value}`)
+        .join('\n');
+
+      let message =
+        `Halo Kak Nia 👋🏻\n` +
+        `Saya ingin mendaftar Les Privat Bimbel Kak Nia:\n\n` +
+        `\`\`\`\n` +
+        `${alignedTable}\n` +
+        `\`\`\`\n`;
+
+      if (mapsLink) {
+        message += `Lokasi Rumah: ${mapsLink}\n`;
+      }
+
+      message +=
+        `Pelajaran Difokuskan:\n` +
+        `${subjectsLines}\n\n` +
+        `Mohon informasi jadwal hari & jam kunjungan yang tersedia.\n` +
+        `Terima kasih Kak Nia 🙏🏻😊`;
 
       const encodedMessage = encodeURIComponent(message);
       const waNumber = '6289616303842';
 
-      window.open(`https://wa.me/${waNumber}?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
+      window.open(`[https://wa.me/$](https://wa.me/$){waNumber}?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
