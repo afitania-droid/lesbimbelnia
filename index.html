@@ -136,7 +136,7 @@
             </h1>
             <p class="text-xs text-slate-600 font-bold mt-1 flex items-center gap-1.5">
               <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 border border-black"></span>
-              Teman Belajar Ke Rumah • Ungaran dan Sekitarnya
+              Teman Belajar TK & SD/MI Ke Rumah • Ungaran dan Sekitarnya
             </p>
           </div>
         </button>
@@ -552,18 +552,12 @@
             </div>
           </div>
 
-          <div class="bg-sky-50 p-4 rounded-2xl border-2 border-black grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="sessionDuration" class="block text-xs font-black text-slate-900 mb-1">
-                Durasi Pertemuan
-              </label>
-              <select id="sessionDuration" onchange="calculatePrice()" class="w-full text-xs font-black p-2.5 rounded-xl border-2 border-black bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                <option value="2" selected>2 Jam / Sesi (Standar & Kelompok)</option>
-                <option value="1">1 Jam / Sesi (Khusus 1 Anak)</option>
-              </select>
-            </div>
+          <div class="bg-sky-50 p-4 rounded-2xl border-2 border-black flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <p class="text-xs font-black text-slate-900">
+              Durasi Pertemuan, menyesuaikan waktu adik dan kak nia
+            </p>
 
-            <div>
+            <div class="w-full sm:w-auto sm:min-w-[290px]">
               <label for="childCount" class="block text-xs font-black text-slate-900 mb-1">
                 Jumlah Anak Belajar di 1 Tempat
               </label>
@@ -571,21 +565,6 @@
                 <option value="1" selected>1 Anak (Privat Standar: TK 20rb • SD 30rb)</option>
                 <option value="2">2 Anak 1 Tempat (TK 30rb • SD 50rb)</option>
               </select>
-            </div>
-          </div>
-
-          <div class="bg-amber-100 p-4 sm:p-5 rounded-2xl border-3 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] grid sm:grid-cols-3 gap-3 text-center">
-            <div class="bg-white p-3 rounded-xl border-2 border-black">
-              <span class="block text-[10px] font-black uppercase text-slate-500">Estimasi / Minggu</span>
-              <span id="weeklyPrice" class="block text-xs sm:text-sm font-black text-slate-900 mt-1">Rp 30.000/sesi • Rp 60.000 / minggu</span>
-            </div>
-            <div class="bg-white p-3 rounded-xl border-2 border-black">
-              <span class="block text-[10px] font-black uppercase text-slate-500">Normal Bulanan</span>
-              <span id="monthlyNormal" class="block text-xs sm:text-sm font-bold text-slate-400 line-through mt-1">Rp 240.000 / bulan</span>
-            </div>
-            <div class="bg-emerald-300 p-3 rounded-xl border-2 border-black">
-              <span class="block text-[10px] font-black uppercase text-slate-900">Paket Hemat (Bulat)</span>
-              <span id="monthlyDiscounted" class="block text-base sm:text-lg font-black text-slate-900 mt-0.5">Rp 215.000</span>
             </div>
           </div>
 
@@ -680,6 +659,60 @@
             </div>
           </div>
 
+          <!-- Kalkulator Ringkasan Otomatis (Gaya Sesuai Screenshot + Rincian & Ongkir) -->
+          <div class="bg-amber-100/90 p-4 sm:p-5 rounded-3xl border-2 border-amber-300 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] space-y-3">
+            <div class="flex items-center justify-between gap-3 border-b border-amber-300/80 pb-2.5">
+              <span class="text-xs sm:text-sm font-black text-slate-900">Estimasi Mingguan:</span>
+              <span id="weeklyPrice" class="text-sm sm:text-base font-black text-slate-900">Rp 60.000 / minggu</span>
+            </div>
+
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <div class="text-xs sm:text-sm font-black text-emerald-800 flex items-center gap-1.5">
+                  <i class="fas fa-tag"></i>
+                  <span>Paket Hemat Bulanan (Diskon 10%):</span>
+                </div>
+                <div id="monthlyNormal" class="text-xs font-bold text-slate-500 line-through mt-0.5">
+                  Rp 240.000 / bulan
+                </div>
+                <div id="calcFormulaText" class="text-[11px] font-semibold text-slate-700 mt-1">
+                  Rp 30.000/sesi × 2x/minggu × 4 minggu • Hemat Rp 25.000/bln
+                </div>
+                <div id="perChildText" class="text-[11px] font-bold text-emerald-800 mt-0.5 hidden"></div>
+              </div>
+
+              <div class="text-right">
+                <div id="monthlyDiscounted" class="text-2xl sm:text-3xl font-black text-emerald-700 leading-none">
+                  Rp 215.000
+                </div>
+                <div class="text-[11px] font-bold text-slate-600 mt-1">/ bulan (4 minggu)</div>
+              </div>
+            </div>
+
+            <!-- Simulasi Ongkir Area Luar Ungaran -->
+            <div class="pt-2.5 border-t border-amber-300/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+              <label for="transportWeekly" class="font-bold text-slate-800">
+                Ongkir Luar Ungaran (Rp / minggu, 0 jika Ungaran):
+              </label>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="setTransportPreset(0)" class="px-2.5 py-1 rounded-lg border-2 border-black bg-white font-black text-[11px]">Ungaran (0)</button>
+                <button type="button" onclick="setTransportPreset(10000)" class="px-2.5 py-1 rounded-lg border-2 border-black bg-amber-200 font-black text-[11px]">+10rb/mgg</button>
+                <input
+                  type="number"
+                  id="transportWeekly"
+                  min="0"
+                  step="5000"
+                  value="0"
+                  oninput="calculatePrice()"
+                  class="w-24 text-xs font-black px-2.5 py-1.5 rounded-xl border-2 border-black bg-white text-right"
+                >
+                <span id="grandTotalMonthly" class="font-black text-slate-900 whitespace-nowrap">
+                  Total: Rp 215.000
+                </span>
+              </div>
+            </div>
+          </div>
+
           <button type="submit" class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-black py-4 px-6 rounded-2xl btn-playful-green flex items-center justify-center gap-2 text-sm sm:text-base">
             <i class="fab fa-whatsapp text-2xl text-emerald-950"></i>
             <span>Kirim Pendaftaran ke WA Kak Nia (089616303842)</span>
@@ -693,10 +726,10 @@
   <!-- Footer -->
   <footer class="bg-slate-900 text-slate-300 py-8 text-center text-xs border-t-4 border-black mt-auto">
     <div class="max-w-6xl mx-auto px-4 space-y-2">
-      <p class="font-black text-amber-400 text-sm sm:text-base">Les Bimbel Kak Nia — Teman Belajar SD/MI Ke Rumah 🎈</p>
-      <p class="font-medium text-slate-300">Melayani Kunjungan Area Kecamatan Ungaran Barat & Ungaran Timur, Kab. Semarang</p>
+      <p class="font-black text-amber-400 text-sm sm:text-base">Les Bimbel Kak Nia — Teman Belajar TK & SD/MI Ke Rumah 🎈</p>
+      <p class="font-medium text-slate-300">Melayani Kunjungan Area Kecamatan Ungaran Barat & Ungaran Timur, Kab. Semarang & Sekitarnya.</p>
       <p class="text-slate-400 font-bold">
-        WhatsApp Kak Nia: <a href="https://wa.me/6289616303842" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-extrabold hover:underline">089616303842</a>
+        Bisa tanyakan langsung melalui WhatsApp Kak Nia: <a href="https://wa.me/6289616303842" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-extrabold hover:underline">089616303842</a>
       </p>
       <p class="pt-2 text-slate-500 font-semibold">&copy; Les Bimbel Kak Nia. All Rights Reserved.</p>
     </div>
@@ -847,35 +880,40 @@
       }
     }
 
+    function setTransportPreset(amount) {
+      const input = document.getElementById('transportWeekly');
+      if (input) {
+        input.value = String(amount);
+        calculatePrice();
+      }
+    }
+
     function getPricingData() {
       const freq = Math.max(1, parseInt(document.getElementById('meetingFreq').value, 10) || 2);
-      const durationSelect = document.getElementById('sessionDuration');
       const childSelect = document.getElementById('childCount');
-      let duration = parseInt(durationSelect?.value, 10) || 2;
-      let childCount = Math.min(2, Math.max(1, parseInt(childSelect?.value, 10) || 1));
-
-      if (duration === 1 && childCount > 1) {
-        childCount = 1;
-        childSelect.value = '1';
-      }
+      const childCount = Math.min(2, Math.max(1, parseInt(childSelect?.value, 10) || 1));
+      const transportWeekly = Math.max(0, parseInt(document.getElementById('transportWeekly')?.value, 10) || 0);
 
       const schoolType = (document.getElementById('schoolType')?.value || 'SD').toUpperCase();
       const isTK = schoolType === 'TK';
 
-      let perSession = 0;
-      if (duration === 1) {
-        perSession = isTK ? 10000 : 15000;
-      } else {
-        perSession = isTK
-          ? (childCount === 1 ? 20000 : 30000)
-          : (childCount === 1 ? 30000 : 50000);
-      }
+      const perSession = isTK
+        ? (childCount === 1 ? 20000 : 30000)
+        : (childCount === 1 ? 30000 : 50000);
 
       const weekly = perSession * freq;
       const normalMonthly = weekly * 4;
       const roundedMonthly = roundTo5k(normalMonthly * 0.9);
+      const savingsMonthly = Math.max(0, normalMonthly - roundedMonthly);
+      const transportMonthly = transportWeekly * 4;
+      const grandTotalMonthly = roundedMonthly + transportMonthly;
+      const perChildMonthly = Math.round(grandTotalMonthly / childCount);
 
-      return { freq, duration, childCount, schoolType, perSession, weekly, normalMonthly, roundedMonthly };
+      return {
+        freq, childCount, schoolType, perSession, weekly,
+        normalMonthly, roundedMonthly, savingsMonthly,
+        transportWeekly, transportMonthly, grandTotalMonthly, perChildMonthly
+      };
     }
 
     function calculatePrice() {
@@ -883,15 +921,32 @@
       const weeklyEl = document.getElementById('weeklyPrice');
       const normalEl = document.getElementById('monthlyNormal');
       const discEl = document.getElementById('monthlyDiscounted');
+      const formulaEl = document.getElementById('calcFormulaText');
+      const totalEl = document.getElementById('grandTotalMonthly');
+      const perChildEl = document.getElementById('perChildText');
 
       if (weeklyEl) {
-        weeklyEl.innerText = `${formatRp(p.perSession)}/sesi • ${formatRp(p.weekly)} / minggu`;
+        weeklyEl.innerText = `${formatRp(p.weekly)} / minggu`;
       }
       if (normalEl) {
         normalEl.innerText = `${formatRp(p.normalMonthly)} / bulan`;
       }
       if (discEl) {
         discEl.innerText = formatRp(p.roundedMonthly);
+      }
+      if (formulaEl) {
+        formulaEl.innerText = `${formatRp(p.perSession)}/sesi × ${p.freq}x/minggu × 4 minggu • Hemat ${formatRp(p.savingsMonthly)}/bln`;
+      }
+      if (totalEl) {
+        totalEl.innerText = `Total: ${formatRp(p.grandTotalMonthly)}`;
+      }
+      if (perChildEl) {
+        if (p.childCount > 1) {
+          perChildEl.classList.remove('hidden');
+          perChildEl.innerText = `Patungan estimasi: ± ${formatRp(p.perChildMonthly)} / anak / bulan`;
+        } else {
+          perChildEl.classList.add('hidden');
+        }
       }
     }
 
@@ -910,15 +965,14 @@
       const subjects = Array.from(document.querySelectorAll('input[name="subject"]:checked')).map((cb) => cb.value);
       const subjectsText = subjects.length > 0 ? subjects.join(', ') : 'Belum dipilih';
 
-      const jenisPeserta = p.duration === 1
-        ? `1 Anak (${p.duration} Jam - ${formatRp(p.perSession)}/sesi)`
-        : (p.childCount === 1
-          ? `1 Anak (Privat Standar ${p.duration} Jam - ${formatRp(p.perSession)}/sesi)`
-          : `${p.childCount} Anak di 1 Tempat (${p.duration} Jam - ${formatRp(p.perSession)}/sesi)`);
+      const jenisPeserta = p.childCount === 1
+        ? `1 Anak (Privat Standar - ${formatRp(p.perSession)}/sesi)`
+        : `${p.childCount} Anak di 1 Tempat (${formatRp(p.perSession)}/sesi)`;
 
       let message = `Halo Kak Nia, saya ingin mendaftar Les Privat Bimbel Kak Nia:\n\n` +
         `• *Nama Ayah/Bunda:* ${parentName}\n` +
         `• *Nama, Kelas & Tingkat:* ${childInfo}\n` +
+        `• *Durasi Pertemuan:* Menyesuaikan waktu adik dan kak nia\n` +
         `• *Paket Pilihan:* ${jenisPeserta}\n` +
         `• *Lokasi/Alamat:* ${addressInfo}\n`;
 
@@ -929,8 +983,14 @@
       message += `• *Pelajaran Difokuskan:* ${subjectsText}\n` +
         `• *Frekuensi Pertemuan:* ${p.freq}x per minggu (${p.freq * 4}x/bulan)\n` +
         `• *Estimasi Biaya Mingguan:* ${formatRp(p.weekly)} / minggu\n` +
-        `• *Paket Hemat Bulanan (Bulat):* ${formatRp(p.roundedMonthly)} / bulan\n\n` +
-        `Mohon informasi jadwal hari & jam kunjungan yang tersedia. Terima kasih Kak Nia!`;
+        `• *Paket Hemat Bulanan (Bulat):* ${formatRp(p.roundedMonthly)} / bulan\n`;
+
+      if (p.transportMonthly > 0) {
+        message += `• *Estimasi Ongkir Luar Ungaran:* ${formatRp(p.transportMonthly)} / bulan (${formatRp(p.transportWeekly)}/minggu)\n` +
+          `• *Total Estimasi Bulanan:* ${formatRp(p.grandTotalMonthly)} / bulan\n`;
+      }
+
+      message += `\nMohon informasi jadwal hari & jam kunjungan yang tersedia. Terima kasih Kak Nia!`;
 
       const encodedMessage = encodeURIComponent(message);
       const waNumber = '6289616303842';
