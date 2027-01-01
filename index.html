@@ -304,7 +304,7 @@
             </div>
             <h4 class="font-black text-base text-slate-900">Mata Pelajaran Agama</h4>
             <p class="text-xs text-slate-700 font-semibold mt-1.5 leading-relaxed">
-              Pend. Agama Islam (SD), Al-Qur'an Hadis, Akidah Akhlak, Fikih, SKI, Bahasa Arab, Ke-NU-an/Aswaja.
+              Pend. Agama Islam SD, Al-Qur'an Hadis, Akidah Akhlak, Fikih, SKI, Bahasa Arab, dan Ke-NU-an/Aswaja.
             </p>
           </div>
 
@@ -537,9 +537,24 @@
                   <span>Pilih di Peta</span>
                 </button>
               </div>
-              <input type="text" id="addressInfo" required placeholder="Contoh: Ungaran Barat, Langensari" class="w-full text-xs font-bold p-3 rounded-xl border-2 border-black focus:ring-2 focus:ring-amber-400 outline-none bg-amber-50/50 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <input type="url" id="mapsLink" placeholder="Tempel link Google Maps rumah (opsional)" class="w-full text-[11px] font-bold p-2.5 rounded-xl border-2 border-black focus:ring-2 focus:ring-sky-400 outline-none bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <p id="mapsStatus" class="text-[11px] font-bold text-slate-600"></p>
+              <input
+                type="text"
+                id="addressInfo"
+                oninput="calculatePrice()"
+                required
+                placeholder="Contoh: Ungaran Barat, Langensari"
+                class="w-full text-xs font-bold p-3 rounded-xl border-2 border-black focus:ring-2 focus:ring-amber-400 outline-none bg-amber-50/50 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+              >
+              <!-- Tersembunyi sampai tombol "Pilih di Peta" diklik -->
+              <div id="mapsLinkWrapper" class="hidden space-y-1.5">
+                <input
+                  type="url"
+                  id="mapsLink"
+                  placeholder="Tempel link Google Maps rumah (opsional)"
+                  class="w-full text-[11px] font-bold p-2.5 rounded-xl border-2 border-black focus:ring-2 focus:ring-sky-400 outline-none bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                >
+                <p id="mapsStatus" class="text-[11px] font-bold text-slate-600"></p>
+              </div>
             </div>
 
             <div>
@@ -597,34 +612,14 @@
 
               <div class="p-3 bg-purple-50 rounded-xl border-2 border-black space-y-2">
                 <span class="block font-black text-slate-900">4. Pelajaran Agama</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <label class="flex items-center gap-2 p-2 bg-white rounded-lg border-2 border-black cursor-pointer hover:bg-purple-100">
-                    <input type="checkbox" name="subject" value="Agama: Pend. Agama Islam (SD)" class="w-4 h-4 accent-amber-500 rounded border-2 border-black">
-                    <span>Pend. Agama Islam (SD)</span>
+                    <input type="checkbox" name="subject" value="Agama: Pend. Agama Islam SD" class="w-4 h-4 accent-amber-500 rounded border-2 border-black">
+                    <span>Pend. Agama Islam SD</span>
                   </label>
                   <label class="flex items-center gap-2 p-2 bg-white rounded-lg border-2 border-black cursor-pointer hover:bg-purple-100">
-                    <input type="checkbox" name="subject" value="Agama: Al-Qur'an Hadis" class="w-4 h-4 accent-amber-500 rounded border-2 border-black">
-                    <span>Al-Qur'an Hadis</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-2 bg-white rounded-lg border-2 border-black cursor-pointer hover:bg-purple-100">
-                    <input type="checkbox" name="subject" value="Agama: Akidah Akhlak" class="w-4 h-4 accent-amber-500 rounded border-2 border-black">
-                    <span>Akidah Akhlak</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-2 bg-white rounded-lg border-2 border-black cursor-pointer hover:bg-purple-100">
-                    <input type="checkbox" name="subject" value="Agama: Fikih" class="w-4 h-4 accent-amber-500 rounded border-2 border-black">
-                    <span>Fikih</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-2 bg-white rounded-lg border-2 border-black cursor-pointer hover:bg-purple-100">
-                    <input type="checkbox" name="subject" value="Agama: SKI" class="w-4 h-4 accent-amber-500 rounded border-2 border-black">
-                    <span>SKI</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-2 bg-white rounded-lg border-2 border-black cursor-pointer hover:bg-purple-100">
-                    <input type="checkbox" name="subject" value="Agama: Bahasa Arab" class="w-4 h-4 accent-amber-500 rounded border-2 border-black">
-                    <span>Bahasa Arab</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-2 bg-white rounded-lg border-2 border-black cursor-pointer hover:bg-purple-100">
-                    <input type="checkbox" name="subject" value="Agama: Ke-NU-an/Aswaja" class="w-4 h-4 accent-amber-500 rounded border-2 border-black">
-                    <span>Ke-NU-an/Aswaja</span>
+                    <input type="checkbox" name="subject" value="Agama: Pend. Agama MI (6 Mapel)" class="w-4 h-4 accent-amber-500 rounded border-2 border-black">
+                    <span>Pend. Agama MI (6 Mapel)</span>
                   </label>
                 </div>
               </div>
@@ -694,27 +689,29 @@
               </div>
             </div>
 
-            <!-- Simulasi Ongkir Area Luar Ungaran -->
+            <!-- Simulasi Ongkir Area Luar Ungaran (Muncul Otomatis Jika Luar Area Utama) -->
             <div class="pt-2.5 border-t border-amber-300/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
-              <label for="transportWeekly" class="font-bold text-slate-800">
-                Ongkir Luar Ungaran (Rp 0/ minggu, jika Ungaran):
-              </label>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="setTransportPreset(0)" class="px-2.5 py-1 rounded-lg border-2 border-black bg-white font-black text-[11px]">Ungaran (Rp 0)</button>
-                <button type="button" onclick="setTransportPreset(12000)" class="px-2.5 py-1 rounded-lg border-2 border-black bg-amber-200 font-black text-[11px]">+12rb/mgg</button>
-                <input
-                  type="number"
-                  id="transportWeekly"
-                  min="0"
-                  step="5000"
-                  value="0"
-                  oninput="calculatePrice()"
-                  class="w-24 text-xs font-black px-2.5 py-1.5 rounded-xl border-2 border-black bg-white text-right"
-                >
-                <span id="grandTotalMonthly" class="font-black text-slate-900 whitespace-nowrap">
-                  Total: Rp 215.000
-                </span>
+              <div id="transportControlWrapper" class="hidden flex flex-col sm:flex-row sm:items-center gap-2 flex-1">
+                <label for="transportWeekly" class="font-bold text-slate-800">
+                  Ongkir Luar Ungaran (Rp 0/ minggu, jika Ungaran):
+                </label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="setTransportPreset(0)" class="px-2.5 py-1 rounded-lg border-2 border-black bg-white font-black text-[11px]">Ungaran (Rp 0)</button>
+                  <button type="button" onclick="setTransportPreset(12000)" class="px-2.5 py-1 rounded-lg border-2 border-black bg-amber-200 font-black text-[11px]">+12rb/mgg</button>
+                  <input
+                    type="number"
+                    id="transportWeekly"
+                    min="0"
+                    step="5000"
+                    value="0"
+                    oninput="calculatePrice()"
+                    class="w-24 text-xs font-black px-2.5 py-1.5 rounded-xl border-2 border-black bg-white text-right"
+                  >
+                </div>
               </div>
+              <span id="grandTotalMonthly" class="font-black text-slate-900 whitespace-nowrap sm:ml-auto">
+                Total: Rp 215.000
+              </span>
             </div>
           </div>
 
@@ -734,15 +731,7 @@
       <p class="font-black text-amber-400 text-sm sm:text-base">Les Bimbel Kak Nia — Teman Belajar TK & SD/MI Ke Rumah 🎈</p>
       <p class="font-medium text-slate-300">Melayani Kunjungan Area Kecamatan Ungaran Barat & Ungaran Timur, Kab. Semarang & Sekitarnya.</p>
       <p class="text-slate-400 font-bold">
-        Bisa tanyakan langsung melalui WhatsApp Kak Nia: 
-        <a 
-          href="https://wa.me/6289616303842?text=Hallo%20Kak%20Nia%2C%20saya%20ingin%20bertanya-tanya%2C%20tentang%20pendaftaran%20Les%20Bimbel%20Kak%20Nia%20%F0%9F%99%8F%F0%9F%8F%BB" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="text-emerald-400 hover:text-emerald-300 font-extrabold underline cursor-pointer inline-flex items-center gap-1"
-        >
-          <i class="fab fa-whatsapp"></i> 089616303842
-        </a>
+        Bisa tanyakan langsung melalui WhatsApp Kak Nia: <a href="https://wa.me/6289616303842?text=Hallo%20Kak%20Nia%2C%20saya%20ingin%20bertanya-tanya%2C%20tentang%20pendaftaran%20Les%20Bimbel%20Kak%20Nia%20%F0%9F%99%8F%F0%9F%8F%BB" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-extrabold hover:underline">089616303842</a>
       </p>
       <p class="pt-2 text-slate-500 font-semibold">&copy; Les Bimbel Kak Nia. All Rights Reserved.</p>
     </div>
@@ -751,6 +740,17 @@
   <!-- JavaScript Logics -->
   <script>
     const VALID_VIEWS = ['dashboard', 'pelajaran', 'area', 'paket', 'daftar'];
+
+    const UNGARAN_MAIN_AREAS = [
+      // Kecamatan
+      'ungaran barat', 'ungaran timur', 'ungaran',
+      // Ungaran Barat
+      'lerep', 'keji', 'nyatnyono', 'bandarjo', 'kalisidi', 'genuk',
+      'candirejo', 'langensari', 'gogik', 'branjang',
+      // Ungaran Timur
+      'sidomulyo', 'kalirejo', 'susukan', 'beji', 'gedanganak',
+      'leyangan', 'kalongan', 'kalikayen', 'mluweh', 'kawengen'
+    ];
 
     const PACKAGES_TK = [
       { no: 1, title: 'Paket 1 Anak (Privat Standar) TK', anak: 1, perSession: 20000, badge: 'Rp 20rb/2jam' },
@@ -859,19 +859,25 @@
       }).join('');
     }
 
+    function revealMapsLinkField(note = '') {
+      const wrapper = document.getElementById('mapsLinkWrapper');
+      const statusEl = document.getElementById('mapsStatus');
+      if (wrapper) wrapper.classList.remove('hidden');
+      if (statusEl && note) statusEl.textContent = note;
+    }
+
     function openGoogleMapsPicker() {
       const addressInput = document.getElementById('addressInfo');
       const mapsLinkInput = document.getElementById('mapsLink');
-      const statusEl = document.getElementById('mapsStatus');
       const queryText = (addressInput && addressInput.value.trim()) || 'Ungaran, Kabupaten Semarang';
 
       const openUrl = (url, note) => {
         window.open(url, '_blank', 'noopener,noreferrer');
-        if (statusEl) statusEl.textContent = note;
+        revealMapsLinkField(note);
       };
 
       if (navigator.geolocation) {
-        if (statusEl) statusEl.textContent = 'Mencoba mengambil lokasi GPS...';
+        revealMapsLinkField('Mencoba mengambil lokasi GPS...');
         navigator.geolocation.getCurrentPosition(
           (pos) => {
             const { latitude, longitude } = pos.coords;
@@ -901,6 +907,12 @@
       }
     }
 
+    function isOutsideUngaranArea() {
+      const rawAddress = (document.getElementById('addressInfo')?.value || '').trim().toLowerCase();
+      if (!rawAddress) return false;
+      return !UNGARAN_MAIN_AREAS.some((area) => rawAddress.includes(area));
+    }
+
     function syncChildCountLabels(schoolType) {
       const isTK = schoolType === 'TK';
       const labelTier = isTK ? 'TK' : 'SD/MI';
@@ -925,7 +937,15 @@
       const freq = Math.max(1, parseInt(document.getElementById('meetingFreq').value, 10) || 2);
       const childSelect = document.getElementById('childCount');
       const childCount = Math.min(2, Math.max(1, parseInt(childSelect?.value, 10) || 1));
-      const transportWeekly = Math.max(0, parseInt(document.getElementById('transportWeekly')?.value, 10) || 0);
+      const outsideUngaran = isOutsideUngaranArea();
+      const transportInput = document.getElementById('transportWeekly');
+      const transportWeekly = outsideUngaran
+        ? Math.max(0, parseInt(transportInput?.value, 10) || 0)
+        : 0;
+
+      if (!outsideUngaran && transportInput) {
+        transportInput.value = '0';
+      }
 
       const schoolType = (document.getElementById('schoolType')?.value || 'SD').toUpperCase();
       const isTK = schoolType === 'TK';
@@ -945,13 +965,18 @@
       return {
         freq, childCount, schoolType, isTK, perSession, weekly,
         normalMonthly, roundedMonthly, savingsMonthly,
-        transportWeekly, transportMonthly, grandTotalMonthly, perChildMonthly
+        outsideUngaran, transportWeekly, transportMonthly, grandTotalMonthly, perChildMonthly
       };
     }
 
     function calculatePrice() {
       const p = getPricingData();
       syncChildCountLabels(p.schoolType);
+
+      const transportWrapper = document.getElementById('transportControlWrapper');
+      if (transportWrapper) {
+        transportWrapper.classList.toggle('hidden', !p.outsideUngaran);
+      }
 
       const weeklyEl = document.getElementById('weeklyPrice');
       const normalEl = document.getElementById('monthlyNormal');
@@ -993,7 +1018,9 @@
       const childClass = document.getElementById('childClass').value;
       const schoolType = document.getElementById('schoolType').value;
       const addressInfo = document.getElementById('addressInfo').value.trim();
-      const mapsLink = document.getElementById('mapsLink').value.trim();
+      const mapsWrapper = document.getElementById('mapsLinkWrapper');
+      const isMapsVisible = mapsWrapper && !mapsWrapper.classList.contains('hidden');
+      const mapsLink = isMapsVisible ? document.getElementById('mapsLink').value.trim() : '';
       const p = getPricingData();
 
       const isTK = (schoolType || '').toUpperCase() === 'TK';
@@ -1050,10 +1077,3 @@
   </script>
 </body>
 </html>
-
-<FollowUp>
-<ElicitationsGroup message="Langkah lanjutan untuk format pesan WA:">
-  <Elicitation label="Tambahkan tombol salin teks pesan sebelum kirim" query="Tambahkan tombol Salin Format Pesan di dekat tombol kirim WA pada index_5.html agar orang tua bisa menyalin ringkasan pendaftaran."/>
-  <Elicitation label="Tampilkan pratinjau pesan WA di form" query="Tambahkan kotak pratinjau teks pesan WhatsApp yang terupdate otomatis di bawah kalkulator pada index_5.html."/>
-</ElicitationsGroup>
-</FollowUp>
